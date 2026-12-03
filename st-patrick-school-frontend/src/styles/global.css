@@ -1,0 +1,69 @@
+
+/* =================================
+   1. SCHOOL BRAND COLOURS
+================================= */
+
+:root {
+    --color-terracotta: #B65331;
+    --color-peach: #F9DFCC;
+    --color-cream: #FFF8EF;
+    --color-green: #176B46;
+    --color-white: #FFFFFF;
+    --color-text: #292522;
+    --color-muted: #81766E;
+    --color-border: #F0E3D7;
+
+    --shadow-card: 0 2px 8px rgba(80, 45, 25, 0.08);
+    --border-radius: 12px;
+}
+
+/* =================================
+   2. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text);
+    min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =================================
+   3. RESPONSIVE FOUNDATION
+================================= */
+
+#root {
+    min-height: 100vh;
+    width: 100%;
+}

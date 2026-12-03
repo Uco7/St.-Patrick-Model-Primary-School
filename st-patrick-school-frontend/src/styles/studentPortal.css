@@ -1,0 +1,72 @@
+/* Shared styles for the connected student portal pages.
+   Import alongside the page's own stylesheet. */
+
+.student-portal-fullscreen {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    color: #666;
+    font-size: 15px;
+}
+
+.student-portal-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 32px 16px;
+    border-radius: 12px;
+    background: #fff;
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+}
+
+.student-portal-state p {
+    margin: 0;
+}
+
+.student-portal-state.error {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.student-portal-state button {
+    padding: 9px 18px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.student-portal-state button:hover {
+    opacity: 0.85;
+}
+
+.student-results-comment {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: #f8f6f2;
+}
+
+.student-results-comment h4 {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.student-results-comment p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.student-results-comment small {
+    color: #777;
+}

@@ -1,0 +1,390 @@
+
+/* Registration page */
+.student-registration-page {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Page heading */
+.student-registration-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.student-registration-header h2 {
+    color: var(--color-terracotta, #c2694b);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.student-registration-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Form card */
+.student-registration-card {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 25px 30px;
+    background-color: var(--color-white, #ffffff);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* Form layout */
+.student-registration-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+/* Individual fields */
+.student-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-form-group label {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.student-form-group input,
+.student-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input focus */
+.student-form-group input:focus,
+.student-form-group select:focus {
+    border-color: var(--color-terracotta, #c2694b);
+    box-shadow: 0 0 0 3px rgba(194, 105, 75, 0.12);
+}
+
+/* Validation error */
+.student-form-error {
+    color: #d93025;
+    font-size: 12px;
+    margin: 0;
+    text-align: left;
+}
+
+/* Register button */
+.student-registration-form > button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    background-color: var(--color-dark-green, #1f5c44);
+    color: var(--color-white, #ffffff);
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    animation: studentRegisterButtonAppear 0.3s ease;
+}
+
+.student-registration-form > button[type="submit"]:hover {
+    background-color: #174b37;
+}
+/* Disabled button while registering */
+.student-registration-form > button[type="submit"]:disabled {
+    background-color: #8a9b92;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.student-registration-form > button[type="submit"]:active {
+    transform: scale(0.99);
+}
+
+/* Button animation */
+@keyframes studentRegisterButtonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 650px) {
+    .student-registration-card {
+        padding: 22px;
+    }
+
+    .student-registration-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .student-registration-header h2 {
+        font-size: 21px;
+    }
+}
+
+
+
+/* student login style */
+
+/* Student Login Page */
+
+.student-login-page {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--color-cream, #f8f1eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+/* Login Card */
+
+.student-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+/* Registration success message */
+.student-success-message {
+    background-color: #e6f3e9;
+    color: #1f6840;
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.student-success-message h3 {
+    color: #1f6840;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.student-success-message p {
+    margin: 5px 0;
+}
+
+/* Registration error message */
+.student-error-message {
+    background-color: #fdeaea;
+    color: #b42318;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* School Brand */
+
+.student-login-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.student-login-logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--color-terracotta, #b85c38);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.student-login-brand h2 {
+    color: var(--color-dark-green, #174d3b);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.student-login-brand p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Login Heading */
+
+.student-login-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.student-login-heading-icon {
+    width: 45px;
+    height: 45px;
+    background: #e6eee8;
+    color: var(--color-dark-green, #174d3b);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.student-login-heading h3 {
+    color: var(--color-dark-green, #174d3b);
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.student-login-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Form */
+
+.student-login-form {
+    width: 100%;
+}
+
+.student-login-field {
+    margin-bottom: 20px;
+}
+
+.student-login-field label {
+    display: block;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.student-login-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    color: #888;
+}
+
+.student-login-input-wrapper:focus-within {
+    border-color: var(--color-dark-green, #174d3b);
+}
+
+.student-login-input-wrapper input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 14px;
+}
+
+.student-login-input-wrapper input::placeholder {
+    color: #aaa;
+}
+
+/* Password Toggle */
+
+.student-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+}
+
+/* Validation Messages */
+
+.student-login-error {
+    display: block;
+    color: #d44343;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.student-login-success {
+    background: #e1f3e7;
+    color: #23864b;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+/* Submit Button */
+
+.student-login-submit {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--color-dark-green, #174d3b);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.student-login-submit:hover {
+    background: #103b2d;
+}
+
+/* Footer */
+
+.student-login-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.student-login-footer p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .student-login-page {
+        padding: 15px;
+    }
+
+    .student-login-card {
+        padding: 25px 20px;
+    }
+}
+
+/* student login style */

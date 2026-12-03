@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Report Card PDF</title>
+</head>
+<body>
+    <h2>Download Student Report Card</h2>
+
+    <button onclick="downloadReportCard()">
+        Download PDF
+    </button>
+
+    <script>
+        async function downloadReportCard() {
+            const token = prompt("Enter your admin token");
+
+            const response = await fetch(
+                "http://localhost:5000/api/v1/admin/students/5/report-card/1/pdf",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                alert("PDF download failed");
+                return;
+            }
+
+            const pdfBlob = await response.blob();
+
+            const downloadUrl = URL.createObjectURL(pdfBlob);
+
+            const link = document.createElement("a");
+            link.href = downloadUrl;
+            link.download = "student-report-card.pdf";
+
+            link.click();
+
+            URL.revokeObjectURL(downloadUrl);
+        }
+    </script>
+</body>
+</html>

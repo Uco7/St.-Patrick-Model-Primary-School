@@ -1,0 +1,83 @@
+/* Extra styles for the Published Results page.
+   Import AFTER resultReview.css (which holds the shared rr- styles). */
+
+.published-results-page .pr-filters {
+    grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(160px, 1fr));
+}
+
+.pr-small-value {
+    font-size: 18px !important;
+}
+
+.pr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pr-actions .rr-secondary-button {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.pr-notice-text {
+    margin: 4px 0 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+    .published-results-page .pr-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .published-results-page .pr-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .pr-actions {
+        width: 100%;
+    }
+
+    .pr-actions .rr-secondary-button {
+        flex: 1;
+    }
+}
+
+/* Print only the class sheet */
+@media print {
+    .pr-no-print,
+    .rr-page-header,
+    .rr-summary-grid,
+    .rr-refresh-button,
+    .rr-modal-overlay {
+        display: none !important;
+    }
+
+    .result-review-page {
+        padding: 0;
+        background: #fff;
+    }
+
+    .rr-panel {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .rr-table-wrapper {
+        overflow: visible;
+        border: 1px solid #999;
+    }
+
+    .rr-class-results-table th:first-child,
+    .rr-class-results-table td:first-child {
+        position: static;
+        box-shadow: none;
+    }
+
+    .rr-table thead th {
+        position: static;
+    }
+}

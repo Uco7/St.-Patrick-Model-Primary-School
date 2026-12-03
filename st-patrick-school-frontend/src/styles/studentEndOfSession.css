@@ -1,0 +1,772 @@
+/* =========================================================
+   STUDENT END-OF-SESSION PAGE
+   Everything is scoped under .eos-page (class names start with
+   "eos-"), so this page no longer depends on studentManagement.css
+   and cannot clash with it.
+   ========================================================= */
+
+.eos-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px clamp(16px, 3vw, 36px) 48px;
+    color: #263b32;
+}
+
+.eos-page,
+.eos-page *,
+.eos-page *::before,
+.eos-page *::after {
+    box-sizing: border-box;
+}
+
+/* Left-align everything (the app's global CSS centers text) */
+html body .eos-page,
+html body .eos-page * {
+    text-align: left;
+}
+
+.eos-page button,
+.eos-page input {
+    font-family: inherit;
+}
+
+/* ---------- Header ---------- */
+
+.eos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 20px;
+    margin-bottom: 28px;
+}
+
+.eos-header h2 {
+    margin: 0 0 6px;
+    padding: 0;
+    color: #263b32;
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 700;
+}
+
+.eos-header p {
+    margin: 0;
+    padding: 0;
+    color: #77736e;
+    font-size: 14px;
+}
+
+.eos-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 11px 16px;
+    background: #ffffff;
+    border: 1px solid #e5dfd7;
+    border-radius: 8px;
+    color: #245b43;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.eos-back-btn:hover {
+    background: #f5f2ed;
+}
+
+/* ---------- Cards ---------- */
+
+.eos-card {
+    margin-bottom: 24px;
+    padding: 24px 28px;
+    background: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+.eos-card-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee8df;
+}
+
+.eos-title-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ee;
+    color: #245b43;
+    border-radius: 12px;
+}
+
+.eos-card-title h3 {
+    margin: 0 0 5px;
+    color: #263b32;
+    font-size: 17px;
+}
+
+.eos-card-title p {
+    margin: 0;
+    color: #858078;
+    font-size: 13px;
+}
+
+/* ---------- Session form ---------- */
+
+.eos-session-form .eos-card-title {
+    margin-bottom: 20px;
+}
+
+.eos-session-controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+}
+
+.eos-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1 1 260px;
+    max-width: 380px;
+    min-width: 0;
+}
+
+.eos-field label {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.eos-field input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: #fffdfa;
+    border: 1px solid #e4ddd5;
+    border-radius: 8px;
+    outline: none;
+    color: #263b32;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eos-field input:focus {
+    background: #ffffff;
+    border-color: #245b43;
+    box-shadow: 0 0 0 3px rgba(36, 91, 67, 0.1);
+}
+
+.eos-primary-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    height: 48px;
+    padding: 0 20px;
+    background: #245b43;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.eos-primary-btn:hover:not(:disabled) {
+    background: #194632;
+}
+
+.eos-primary-btn:disabled {
+    background: #829b8e;
+    cursor: not-allowed;
+}
+
+/* ---------- Loading / error ---------- */
+
+.eos-state-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 56px 20px;
+    background: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+html body .eos-page .eos-state-card,
+html body .eos-page .eos-state-card * {
+    text-align: center;
+}
+
+.eos-state-card p {
+    margin: 0;
+    color: #77736e;
+    font-size: 14px;
+}
+
+.eos-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #e1ebe4;
+    border-top-color: #245b43;
+    border-radius: 50%;
+    animation: eosSpin 0.8s linear infinite;
+}
+
+@keyframes eosSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.eos-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px 17px;
+    background: #fff0ef;
+    border: 1px solid #f5ceca;
+    border-left: 4px solid #d93025;
+    border-radius: 8px;
+    color: #b42318;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.eos-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.eos-error p {
+    margin: 0;
+}
+
+.eos-page .eos-empty {
+    padding: 34px 16px;
+    background: #fffdfa;
+    border: 1px dashed #e0d9cf;
+    border-radius: 10px;
+    color: #858078;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- Badge ---------- */
+
+.eos-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 6px 12px;
+    background: #e8f4eb;
+    border-radius: 20px;
+    color: #287443;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- Profile card ---------- */
+
+.eos-profile-card {
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+.eos-profile-banner {
+    height: 88px;
+    background: linear-gradient(120deg, #245b43 0%, #3f8a67 100%);
+}
+
+.eos-profile-body {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 28px 22px;
+}
+
+.eos-avatar {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+    margin-top: -44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ee;
+    color: #245b43;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(36, 91, 67, 0.18);
+}
+
+.eos-profile-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 0;
+    padding-top: 14px;
+}
+
+.eos-profile-heading h3 {
+    margin: 0;
+    padding: 0;
+    color: #263b32;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.eos-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    padding: 0 28px 28px;
+}
+
+.eos-info-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px 16px;
+    background: #faf6f0;
+    border: 1px solid #f0ece6;
+    border-radius: 12px;
+}
+
+.eos-info-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ee;
+    color: #245b43;
+    border-radius: 10px;
+}
+
+.eos-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.eos-label {
+    color: #858078;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.eos-value {
+    color: #263b32;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Summary cards ---------- */
+
+.eos-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.eos-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+.eos-summary-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.eos-summary-icon.green {
+    background: #e4f0e8;
+    color: #205c3b;
+}
+
+.eos-summary-icon.orange {
+    background: #fff0df;
+    color: #c77a24;
+}
+
+.eos-summary-icon.blue {
+    background: #e7eef9;
+    color: #3768a8;
+}
+
+.eos-summary-icon.purple {
+    background: #f0eafa;
+    color: #7955a7;
+}
+
+.eos-summary-card p {
+    margin: 0 0 6px;
+    color: #77736e;
+    font-size: 13px;
+}
+
+.eos-summary-card h3 {
+    margin: 0;
+    color: #263b32;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+
+.eos-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #eee8df;
+    border-radius: 10px;
+}
+
+.eos-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+.eos-table th {
+    padding: 13px 16px;
+    background: #faf6f0;
+    border-bottom: 1px solid #eee8df;
+    color: #716b63;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.eos-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0ece6;
+    color: #494943;
+    font-size: 13.5px;
+    vertical-align: middle;
+}
+
+.eos-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.eos-table tbody tr:hover {
+    background: #fffdfa;
+}
+
+.eos-table .eos-cell-main {
+    color: #263b32;
+    font-weight: 600;
+}
+
+.eos-table .eos-cell-strong {
+    color: #263b32;
+    font-weight: 700;
+}
+
+/* Grade badges */
+.eos-grade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.eos-grade.grade-a {
+    background: #e2eee4;
+    color: #245b43;
+}
+
+.eos-grade.grade-b {
+    background: #e4edf6;
+    color: #3d6c93;
+}
+
+.eos-grade.grade-c {
+    background: #f9e8da;
+    color: #bb7141;
+}
+
+.eos-grade.grade-other {
+    background: #fbeaea;
+    color: #c34d4d;
+}
+
+/* ---------- Progress bars ---------- */
+
+.eos-progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.eos-progress-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.eos-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #494943;
+    font-size: 14px;
+}
+
+.eos-progress-label strong {
+    color: #263b32;
+    font-size: 14px;
+}
+
+.eos-progress-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #f0eee9;
+    border-radius: 20px;
+}
+
+.eos-progress-fill {
+    height: 100%;
+    background: #245b43;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* ---------- Summary text ---------- */
+
+.eos-remark {
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    background: #faf6f0;
+    border-left: 4px solid #245b43;
+    border-radius: 0 10px 10px 0;
+    color: #494943;
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+
+.eos-remark strong {
+    color: #245b43;
+}
+
+.eos-note {
+    margin: 0;
+    color: #858078;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+    .eos-card {
+        padding: 20px;
+    }
+
+    .eos-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+/* Phones: each table row becomes a card
+   ┌───────────────────────────────┐
+   │ Mathematics                   │
+   ├───────────────────────────────┤
+   │ FIRST TERM               78.00│
+   │ SECOND TERM              82.00│
+   │ THIRD TERM               80.00│
+   │ ANNUAL AVERAGE           80.00│
+   │ GRADE                        A│
+   └───────────────────────────────┘ */
+@media (max-width: 700px) {
+
+    .eos-table-wrap {
+        overflow-x: visible;
+        border: none;
+        border-radius: 0;
+    }
+
+    .eos-table {
+        min-width: 0;
+    }
+
+    .eos-table,
+    .eos-table tbody,
+    .eos-table tr,
+    .eos-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .eos-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .eos-table tbody tr {
+        margin-bottom: 14px;
+        padding: 0 16px;
+        background: #ffffff;
+        border: 1px solid #e5dfd7;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(50, 40, 30, 0.05);
+    }
+
+    .eos-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .eos-table tbody tr:hover {
+        background: #ffffff;
+    }
+
+    .eos-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0ece6;
+        text-align: right;
+    }
+
+    .eos-table td:last-child {
+        border-bottom: none;
+    }
+
+    /* Card title row (subject name / academic year) */
+    .eos-table td.eos-cell-main {
+        display: block;
+        padding: 14px 0;
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .eos-table td::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        color: #858078;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-align: left;
+    }
+
+    .eos-table td.eos-cell-main::before {
+        content: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .eos-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .eos-back-btn {
+        width: 100%;
+    }
+
+    .eos-session-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .eos-field {
+        flex: none;
+        max-width: none;
+        width: 100%;
+    }
+
+    .eos-primary-btn {
+        width: 100%;
+    }
+
+    .eos-profile-body {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 0 18px 18px;
+    }
+
+    .eos-profile-heading {
+        flex: none;
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .eos-info-grid {
+        grid-template-columns: 1fr;
+        padding: 0 18px 20px;
+    }
+
+    .eos-card {
+        padding: 18px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .eos-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}

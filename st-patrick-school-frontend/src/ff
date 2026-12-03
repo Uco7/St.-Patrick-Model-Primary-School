@@ -1,0 +1,69 @@
+
+import {
+    LayoutDashboard,
+    Users,
+    GraduationCap,
+    ClipboardCheck,
+    BookOpen,
+    Settings,
+    LogOut
+} from "lucide-react";
+
+function Sidebar() {
+    return (
+        <aside className="admin-sidebar">
+
+            <div className="sidebar-brand">
+                <GraduationCap size={32} />
+                <div>
+                    <h2>St. Patrick</h2>
+                    <p>Model Primary School</p>
+                </div>
+            </div>
+
+            <nav className="sidebar-navigation">
+
+                <a href="#" className="active">
+                    <LayoutDashboard size={20} />
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#">
+                    <Users size={20} />
+                    <span>Students</span>
+                </a>
+
+                <a href="#">
+                    <GraduationCap size={20} />
+                    <span>Teachers</span>
+                </a>
+
+                <a href="#">
+                    <ClipboardCheck size={20} />
+                    <span>Attendance</span>
+                </a>
+
+                <a href="#">
+                    <BookOpen size={20} />
+                    <span>Results</span>
+                </a>
+
+            </nav>
+
+            <div className="sidebar-bottom">
+                <a href="#">
+                    <Settings size={20} />
+                    <span>Settings</span>
+                </a>
+
+                <a href="#">
+                    <LogOut size={20} />
+                    <span>Logout</span>
+                </a>
+            </div>
+
+        </aside>
+    );
+}
+
+export default Sidebar;

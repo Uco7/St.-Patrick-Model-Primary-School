@@ -1,0 +1,45 @@
+import bcrypt from "bcrypt";
+import {
+    createAdmin,
+    findAdminByEmail
+} from "../models/adminModel.js";
+
+export const createAdminService = async (full_name, email, password) => {
+
+    // 1. Validate required fields
+    if (!full_name || !email || !password) {
+        const error = new Error("All fields are required");
+        error.statusCode = 400;
+        throw error;
+    }
+
+    // 2. Normalize email
+    const normalizeEmail = email.trim().toLowerCase();
+
+    // 3. Check whether email already exists
+    const existingAdmin = await findAdminByEmail(normalizeEmail);
+
+    if (existingAdmin) {
+        const error = new Error("Admin email already exists");
+        error.statusCode = 409;
+        throw error;
+    }
+
+    // 4. Hash the password
+    const password_hash = await bcrypt.hash(password, 12);
+
+    // 5. Save admin into database
+    const newAdmin = await createAdmin(
+        full_name.trim(),
+        normalizeEmail,
+        password_hash,
+        "admin"
+    );
+
+    return newAdmin;
+};
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc5NDc5MDY2NiwiZXhwIjoxNzk2MDAwMjY2LCJzdWIiOiI0In0.BkQhvQE9KBZYfDApeIaz05VO3L2GYT9TOSQUygyGtQg
+
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Niwicm9sZSI6InRlYWNoZXIiLCJpYXQiOjE3OTQ3MjMzMDAsImV4cCI6MTc5NTkzMjkwMCwic3ViIjoiNiJ9.8yX8u8QBlPisE7huQxKtCa85EpnMczA3-Zcr8SnwimQ

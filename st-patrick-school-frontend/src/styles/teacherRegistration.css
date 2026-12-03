@@ -1,0 +1,440 @@
+/* =========================================================
+   TEACHER REGISTRATION PAGE
+   Everything is scoped under .teacher-registration-page so it
+   can never clash with teacherManagement.css.
+   ========================================================= */
+
+.teacher-registration-page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px clamp(16px, 3vw, 36px) 48px;
+    color: #263b32;
+}
+
+.teacher-registration-page,
+.teacher-registration-page *,
+.teacher-registration-page *::before,
+.teacher-registration-page *::after {
+    box-sizing: border-box;
+}
+
+/* Left-align everything (global CSS centers headings/paragraphs) */
+html body .teacher-registration-page,
+html body .teacher-registration-page * {
+    text-align: left;
+}
+
+.teacher-registration-page button,
+.teacher-registration-page input,
+.teacher-registration-page select {
+    font-family: inherit;
+}
+
+/* ---------- Header ---------- */
+
+.teacher-registration-page .teacher-registration-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 20px;
+    margin-bottom: 28px;
+}
+
+.teacher-registration-page .teacher-registration-header h2 {
+    margin: 0 0 6px;
+    padding: 0;
+    color: #263b32;
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 700;
+}
+
+.teacher-registration-page .teacher-registration-header p {
+    margin: 0;
+    padding: 0;
+    color: #77736e;
+    font-size: 14px;
+}
+
+.teacher-registration-page .teacher-reg-back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 11px 16px;
+    background: #ffffff;
+    border: 1px solid #e5dfd7;
+    border-radius: 8px;
+    color: #245b43;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.teacher-registration-page .teacher-reg-back-btn:hover {
+    background: #f5f2ed;
+}
+
+/* ---------- Card ---------- */
+
+.teacher-registration-page .teacher-registration-card {
+    width: 100%;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+/* ---------- Messages ---------- */
+
+.teacher-registration-page .teacher-success-message {
+    margin-bottom: 24px;
+    padding: 16px 18px;
+    background: #eaf5ed;
+    border: 1px solid #cce6d3;
+    border-left: 4px solid #2d8050;
+    border-radius: 8px;
+    color: #24633f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.teacher-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d9d4c8;
+    border-radius: 10px;
+    font: inherit;
+    resize: vertical;
+}
+
+.teacher-registration-page .teacher-success-message h3 {
+    margin: 0 0 10px;
+    color: #24633f;
+    font-size: 17px;
+}
+
+.teacher-registration-page .teacher-success-message p {
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.teacher-registration-page .teacher-error-message {
+    margin-bottom: 24px;
+    padding: 14px 17px;
+    background: #fff0ef;
+    border: 1px solid #f5ceca;
+    border-left: 4px solid #d93025;
+    border-radius: 8px;
+    color: #b42318;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Form layout ---------- */
+
+.teacher-registration-page .teacher-registration-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+}
+
+/* Section titles span the whole row */
+.teacher-registration-page .teacher-reg-section-title {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee8df;
+    color: #245b43;
+}
+
+.teacher-registration-page .teacher-reg-section-title:not(:first-child) {
+    margin-top: 14px;
+}
+
+.teacher-registration-page .teacher-reg-section-title h4 {
+    margin: 0;
+    color: #263b32;
+    font-size: 15px;
+}
+
+/* ---------- Fields ---------- */
+
+.teacher-registration-page .teacher-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.teacher-registration-page .teacher-form-group > label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.teacher-registration-page .teacher-form-group input:not([type="checkbox"]),
+.teacher-registration-page .teacher-form-group select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #fffdfa;
+    border: 1px solid #e4ddd5;
+    border-radius: 8px;
+    outline: none;
+    color: #263b32;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-registration-page .teacher-form-group input::placeholder {
+    color: #aaa;
+}
+
+.teacher-registration-page .teacher-form-group input:focus,
+.teacher-registration-page .teacher-form-group select:focus {
+    background: #ffffff;
+    border-color: #245b43;
+    box-shadow: 0 0 0 3px rgba(36, 91, 67, 0.1);
+}
+
+.teacher-registration-page .teacher-form-group select {
+    cursor: pointer;
+}
+
+.teacher-registration-page .teacher-form-error {
+    margin: 0;
+    color: #d93025;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* ---------- Password ---------- */
+
+.teacher-registration-page .teacher-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.teacher-registration-page .teacher-password-wrapper input {
+    padding-right: 48px;
+}
+
+.teacher-registration-page .teacher-password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #777;
+    cursor: pointer;
+}
+
+.teacher-registration-page .teacher-password-toggle:hover {
+    background: #f2f6f3;
+    color: #245b43;
+}
+
+/* ---------- Classes and Subjects ---------- */
+
+.teacher-registration-page .teacher-classes-group,
+.teacher-registration-page .teacher-subjects-group {
+    grid-column: 1 / -1;
+}
+
+.teacher-registration-page .teacher-subjects-description {
+    margin: -3px 0 4px;
+    color: #77736e;
+    font-size: 13px;
+}
+
+/* Class checkboxes */
+.teacher-registration-page .teacher-class-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.teacher-registration-page .teacher-subject-category {
+    margin-top: 8px;
+    padding: 20px;
+    background: #faf6f0;
+    border: 1px solid #eee8df;
+    border-radius: 12px;
+}
+
+.teacher-registration-page .teacher-subject-category h4 {
+    margin: 0 0 16px;
+    color: #245b43;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.teacher-registration-page .teacher-subject-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* One selectable option (class or subject) */
+.teacher-registration-page .teacher-subject-option,
+.teacher-registration-page .teacher-class-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #e4ddd5;
+    border-radius: 8px;
+    color: #444;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.teacher-registration-page .teacher-subject-option:hover,
+.teacher-registration-page .teacher-class-option:hover {
+    border-color: #245b43;
+}
+
+.teacher-registration-page .teacher-subject-option:has(input:checked),
+.teacher-registration-page .teacher-class-option:has(input:checked) {
+    background: #edf2ee;
+    border-color: #245b43;
+    color: #245b43;
+    font-weight: 600;
+}
+
+.teacher-registration-page .teacher-subject-option input[type="checkbox"],
+.teacher-registration-page .teacher-class-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #245b43;
+    cursor: pointer;
+}
+
+.teacher-registration-page .teacher-selected-count {
+    display: inline-block;
+    width: fit-content;
+    margin: 14px 0 0;
+    padding: 8px 13px;
+    background: #edf2ee;
+    border-radius: 6px;
+    color: #245b43;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- Submit ---------- */
+
+.teacher-registration-page .teacher-registration-form > button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 6px;
+    padding: 13px 20px;
+    background: #245b43;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    animation: teacherRegisterButtonAppear 0.3s ease;
+    text-align: center;
+}
+
+.teacher-registration-page .teacher-registration-form > button[type="submit"]:hover:not(:disabled) {
+    background: #194632;
+}
+
+.teacher-registration-page .teacher-registration-form > button[type="submit"]:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.teacher-registration-page .teacher-registration-form > button[type="submit"]:disabled {
+    background: #829b8e;
+    cursor: not-allowed;
+}
+
+@keyframes teacherRegisterButtonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 850px) {
+    .teacher-registration-page .teacher-registration-card {
+        padding: 24px;
+    }
+
+    .teacher-registration-page .teacher-subject-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .teacher-registration-page .teacher-registration-header {
+        flex-direction: column;
+        align-items: stretch;
+        margin-bottom: 22px;
+    }
+
+    .teacher-registration-page .teacher-reg-back-btn {
+        width: 100%;
+    }
+
+    .teacher-registration-page .teacher-registration-card {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .teacher-registration-page .teacher-registration-form {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .teacher-registration-page .teacher-classes-group,
+    .teacher-registration-page .teacher-subjects-group,
+    .teacher-registration-page .teacher-reg-section-title,
+    .teacher-registration-page .teacher-registration-form > button[type="submit"] {
+        grid-column: 1;
+    }
+
+    .teacher-registration-page .teacher-class-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .teacher-registration-page .teacher-subject-category {
+        padding: 16px 12px;
+    }
+
+    .teacher-registration-page .teacher-subject-options {
+        grid-template-columns: 1fr;
+    }
+}

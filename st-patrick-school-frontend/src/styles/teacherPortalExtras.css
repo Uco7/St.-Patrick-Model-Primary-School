@@ -1,0 +1,183 @@
+/* Extra classes used by the connected teacher pages.
+   Import this after teacherPortal.css. */
+
+.teacher-message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.teacher-message.error {
+    background: #fdecea;
+    color: #b3261e;
+}
+
+.teacher-message.success {
+    background: #e8f5e9;
+    color: #1b6e2d;
+}
+
+.teacher-message.info {
+    background: #eaf1fb;
+    color: #1c4d8c;
+}
+
+.teacher-attendance-status.unmarked {
+    color: #6b7280;
+}
+
+.teacher-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+}
+
+.teacher-btn:disabled,
+.teacher-pagination button:disabled,
+.teacher-upload-result-btn:disabled,
+.teacher-save-attendance-btn:disabled,
+.teacher-mark-all-btn:disabled,
+.teacher-submit-btn:disabled,
+.teacher-resubmit-btn:disabled,
+.teacher-correction-save-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.teacher-student-profile {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 24px;
+    background: #fff;
+    border-radius: 14px;
+    margin-bottom: 24px;
+}
+
+.teacher-profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    font-weight: 700;
+    background: #e8f5e9;
+    color: #1b6e2d;
+    flex-shrink: 0;
+}
+
+.teacher-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px 24px;
+    margin-top: 14px;
+}
+
+.teacher-profile-grid small {
+    display: block;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.teacher-profile-grid strong {
+    font-size: 14px;
+}
+
+.teacher-range-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 20px 16px;
+}
+
+.teacher-range-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+}
+
+@media (max-width: 640px) {
+    .teacher-student-profile {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* ========================================
+   BUTTONS (reusable: teacher-btn + a variant)
+   ======================================== */
+
+.teacher-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.teacher-btn:focus-visible {
+    outline: 3px solid rgba(27, 110, 45, 0.35);
+    outline-offset: 2px;
+}
+
+.teacher-btn-primary {
+    background: #1b6e2d;
+    border-color: #1b6e2d;
+    color: #fff;
+}
+
+.teacher-btn-primary:hover:not(:disabled) {
+    background: #155a24;
+    border-color: #155a24;
+}
+
+.teacher-btn-secondary {
+    background: #fff;
+    border-color: #1b6e2d;
+    color: #1b6e2d;
+}
+
+.teacher-btn-secondary:hover:not(:disabled) {
+    background: #e8f5e9;
+}
+
+.teacher-upload-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.teacher-upload-footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 640px) {
+    .teacher-upload-footer > div {
+        width: 100%;
+    }
+
+    .teacher-upload-footer .teacher-btn {
+        flex: 1 1 100%;
+    }
+}

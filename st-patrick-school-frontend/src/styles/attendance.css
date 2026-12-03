@@ -1,0 +1,557 @@
+.attendance-page {
+    min-height: calc(100vh - 80px);
+    padding: 25px;
+    background-color: var(--color-cream);
+}
+
+.attendance-header {
+    margin-bottom: 25px;
+}
+
+.attendance-header h2 {
+    color: var(--color-dark-green);
+    margin-bottom: 8px;
+}
+
+.attendance-header p {
+    color: #777;
+    font-size: 14px;
+}
+
+.attendance-card {
+    background-color: var(--color-white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.attendance-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 700px;
+}
+
+.attendance-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.attendance-form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-dark-green);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.attendance-form-group input,
+.attendance-form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.attendance-form-group input:focus,
+.attendance-form-group select:focus {
+    border-color: var(--color-dark-green);
+    box-shadow: 0 0 0 3px rgba(0, 80, 50, 0.08);
+}
+
+/* Student Section */
+
+.attendance-student-section {
+    margin-top: 35px;
+}
+
+.attendance-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.attendance-section-heading h3 {
+    color: var(--color-dark-green);
+    margin-bottom: 6px;
+}
+
+.attendance-section-heading p {
+    color: #777;
+    font-size: 13px;
+}
+
+.attendance-total-badge {
+    background-color: #edf5ef;
+    color: var(--color-dark-green);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Summary Cards */
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.attendance-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    padding: 16px;
+}
+
+.summary-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.total-icon {
+    background-color: #edf0f5;
+    color: #52647a;
+}
+
+.present-icon {
+    background-color: #e5f4e9;
+    color: #248044;
+}
+
+.absent-icon {
+    background-color: #fdeaea;
+    color: #c23d3d;
+}
+
+.late-icon {
+    background-color: #fff2dc;
+    color: #c17a18;
+}
+
+.unmarked-icon {
+    background-color: #f0ebfa;
+    color: #7853a8;
+}
+
+.attendance-summary-card p {
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.attendance-summary-card h3 {
+    color: var(--color-dark-green);
+    font-size: 23px;
+}
+
+/* Bulk Attendance */
+
+.attendance-bulk-section {
+    margin: 25px 0;
+    padding: 22px;
+    background-color: #fbfaf7;
+    border: 1px solid #eee9e1;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.attendance-bulk-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.attendance-bulk-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #edf5ef;
+    color: var(--color-dark-green);
+}
+
+.attendance-bulk-heading h3 {
+    color: var(--color-dark-green);
+    font-size: 18px;
+    margin: 0;
+}
+
+.attendance-bulk-heading p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.attendance-bulk-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.attendance-bulk-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 155px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.attendance-bulk-actions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.attendance-bulk-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.bulk-present-btn {
+    background-color: #e5f4e9;
+    color: #248044;
+}
+
+.bulk-present-btn:hover:not(:disabled) {
+    background-color: #d2ebda;
+}
+
+.bulk-absent-btn {
+    background-color: #fdeaea;
+    color: #c23d3d;
+}
+
+.bulk-absent-btn:hover:not(:disabled) {
+    background-color: #f8dada;
+}
+
+.bulk-late-btn {
+    background-color: #fff2dc;
+    color: #b57516;
+}
+
+.bulk-late-btn:hover:not(:disabled) {
+    background-color: #fbe8c5;
+}
+
+.attendance-bulk-note {
+    margin-top: 15px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Empty State */
+
+.attendance-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Student List */
+
+.attendance-list-heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 15px;
+    background-color: #f8f6f2;
+    color: #666;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 7px 7px 0 0;
+}
+
+.attendance-student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.attendance-student-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.student-number {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #edf5ef;
+    color: var(--color-dark-green);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.attendance-student-info h4 {
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.attendance-student-info p {
+    color: #888;
+    font-size: 12px;
+}
+
+.attendance-status-options select {
+    min-width: 155px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background-color: white;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.attendance-status-options select:focus {
+    border-color: var(--color-dark-green);
+}
+
+.attendance-status-options .status-present {
+    color: #248044;
+    background-color: #eaf6ed;
+}
+
+.attendance-status-options .status-absent {
+    color: #c23d3d;
+    background-color: #fdeeee;
+}
+
+.attendance-status-options .status-late {
+    color: #b57516;
+    background-color: #fff4df;
+}
+
+/* Messages */
+
+.attendance-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    border-radius: 7px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.error-message {
+    color: #a52e2e;
+    background-color: #fff0f0;
+    border: 1px solid #f3d0d0;
+}
+
+.success-message {
+    color: #246b3b;
+    background-color: #edf8ef;
+    border: 1px solid #cce8d1;
+}
+
+/* =========================================================
+   ALWAYS-VISIBLE SAVE BAR
+   Rendered into <body> from Attendance.jsx, fixed to the bottom
+   of the screen. Its left / width are set from the page content
+   so it sits beside the sidebar instead of covering it.
+   ========================================================= */
+
+.attendance-save-bar {
+    position: fixed;
+    bottom: 0;
+    z-index: 900;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 25px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+
+    background-color: #ffffff;
+    border-top: 1px solid #e8e5df;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+
+    text-align: left;
+    font-family: inherit;
+}
+
+.attendance-save-bar *,
+.attendance-save-bar *::before,
+.attendance-save-bar *::after {
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.attendance-save-bar .attendance-submit-info p {
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.attendance-save-bar .attendance-submit-info small {
+    color: #777;
+    font-size: 12px;
+}
+
+.attendance-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 24px;
+
+    border: none;
+    border-radius: 7px;
+
+    background-color: var(--color-dark-green, #1f5c44);
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.attendance-submit-button:hover:not(:disabled) {
+    background-color: #174d35;
+    transform: translateY(-2px);
+}
+
+.attendance-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Space at the end of the list so the fixed bar never hides the last student */
+
+.attendance-save-spacer {
+    height: 96px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 800px) {
+    .attendance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .attendance-page {
+        padding: 15px;
+    }
+
+    .attendance-card {
+        padding: 18px;
+    }
+
+    .attendance-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .attendance-bulk-section {
+        padding: 18px 12px;
+    }
+
+    .attendance-bulk-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .attendance-bulk-actions button {
+        width: 100%;
+    }
+
+    /* Save bar: info above, full-width button below */
+    .attendance-save-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 15px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .attendance-save-bar .attendance-submit-info p {
+        margin-bottom: 3px;
+    }
+
+    .attendance-submit-button {
+        width: 100%;
+    }
+
+    .attendance-save-spacer {
+        height: 140px;
+    }
+}
+
+@media (max-width: 450px) {
+    .attendance-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .attendance-student-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .attendance-status-options,
+    .attendance-status-options select {
+        width: 100%;
+    }
+
+    .attendance-list-heading {
+        font-size: 11px;
+    }
+}
