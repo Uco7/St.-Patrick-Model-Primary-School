@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -78,25 +77,26 @@ const EditAdmin = () => {
 
     // ========================================
     // POPULATE FORM WITH DATABASE DATA
+    // (done during render when a new record arrives, not in an effect)
     // ========================================
 
-    useEffect(() => {
+    const [syncedAdmin, setSyncedAdmin] = useState(null);
 
-        if (selectedAdmin) {
+    if (selectedAdmin && selectedAdmin !== syncedAdmin) {
 
-            setFormData({
-                full_name: selectedAdmin.full_name || "",
-                email: selectedAdmin.email || "",
-                role: selectedAdmin.role || "admin",
-                is_active:
-                    typeof selectedAdmin.is_active === "boolean"
-                        ? selectedAdmin.is_active
-                        : selectedAdmin.status?.toLowerCase() === "active"
-            });
+        setSyncedAdmin(selectedAdmin);
 
-        }
+        setFormData({
+            full_name: selectedAdmin.full_name || "",
+            email: selectedAdmin.email || "",
+            role: selectedAdmin.role || "admin",
+            is_active:
+                typeof selectedAdmin.is_active === "boolean"
+                    ? selectedAdmin.is_active
+                    : selectedAdmin.status?.toLowerCase() === "active"
+        });
 
-    }, [selectedAdmin]);
+    }
 
 
     // ========================================

@@ -49,13 +49,34 @@ function ApprovedResults() {
 
     const classes = useMemo(() => getAssignedClasses(teacher), [teacher]);
 
-    const [classId, setClassId] = useState("");
-    const [session, setSession] = useState("");
-    const [term, setTerm] = useState("");
+    // What the teacher picked. Until they pick something, the defaults
+    // below are derived during render, so no effect has to copy them
+    // into state.
+    const [pickedClassId, setPickedClassId] = useState("");
+    const [pickedSession, setPickedSession] = useState("");
+    const [pickedTerm, setPickedTerm] = useState("");
 
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+
+    // Default class: the first assigned class.
+    const classId =
+        pickedClassId || (classes[0] ? String(classes[0].class_id) : "");
+
+    // Default period: the active one, otherwise the newest.
+    const defaultPeriod = useMemo(() => {
+        if (periods.length === 0) return null;
+
+        return (
+            periods.find((period) => period.is_active) ||
+            periods.reduce((latest, period) =>
+                period.id > latest.id ? period : latest
+            )
+        );
+    }, [periods]);
+
+    const session = pickedSession || defaultPeriod?.academic_year || "";
 
     // Load academic periods once.
     useEffect(() => {
@@ -63,27 +84,6 @@ function ApprovedResults() {
             dispatch(fetchTeacherPeriodsThunk());
         }
     }, [dispatch, periodsStatus]);
-
-    // Default class: the first assigned class.
-    useEffect(() => {
-        if (!classId && classes.length > 0) {
-            setClassId(String(classes[0].class_id));
-        }
-    }, [classes, classId]);
-
-    // Default period: the active one, otherwise the newest.
-    useEffect(() => {
-        if (session || periods.length === 0) return;
-
-        const defaultPeriod =
-            periods.find((period) => period.is_active) ||
-            periods.reduce((latest, period) =>
-                period.id > latest.id ? period : latest
-            );
-
-        setSession(defaultPeriod.academic_year);
-        setTerm(defaultPeriod.term);
-    }, [periods, session]);
 
     const sessions = useMemo(
         () =>
@@ -101,6 +101,15 @@ function ApprovedResults() {
         [periods, session]
     );
 
+    const fallbackTerm =
+        defaultPeriod && defaultPeriod.academic_year === session
+            ? defaultPeriod.term
+            : terms[0]?.term;
+
+    const term = terms.some((period) => period.term === pickedTerm)
+        ? pickedTerm
+        : fallbackTerm || "";
+
     const periodId = periods.find(
         (period) => period.academic_year === session && period.term === term
     )?.id;
@@ -111,8 +120,8 @@ function ApprovedResults() {
             periods.filter((period) => period.academic_year === nextSession)
         )[0];
 
-        setSession(nextSession);
-        setTerm(firstTerm ? firstTerm.term : "");
+        setPickedSession(nextSession);
+        setPickedTerm(firstTerm ? firstTerm.term : "");
     };
 
     // Load the approved class results.
@@ -192,7 +201,7 @@ function ApprovedResults() {
                         <select
                             id="approved-class"
                             value={classId}
-                            onChange={(event) => setClassId(event.target.value)}
+                            onChange={(event) => setPickedClassId(event.target.value)}
                             disabled={classes.length === 0}
                         >
                             {classes.length === 0 && (
@@ -243,7 +252,7 @@ function ApprovedResults() {
                         <select
                             id="approved-term"
                             value={term}
-                            onChange={(event) => setTerm(event.target.value)}
+                            onChange={(event) => setPickedTerm(event.target.value)}
                             disabled={terms.length === 0}
                         >
                             {terms.map((period) => (

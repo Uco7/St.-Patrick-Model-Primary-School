@@ -51,8 +51,11 @@ function StudentResults() {
         reportCardError
     } = useSelector((state) => state.studentPortal);
 
-    const [selectedSession, setSelectedSession] = useState("");
-    const [selectedTerm, setSelectedTerm] = useState("");
+    // What the student picked. Until they pick something, the default
+    // period below is derived during render, so no effect has to copy
+    // it into state.
+    const [pickedSession, setPickedSession] = useState("");
+    const [pickedTerm, setPickedTerm] = useState("");
 
 
     // ========================================
@@ -65,19 +68,19 @@ function StudentResults() {
         }
     }, [dispatch, periodsStatus]);
 
-    useEffect(() => {
-        if (selectedSession || periods.length === 0) return;
+    // Prefer the active period, otherwise the newest one.
+    const defaultPeriod = useMemo(() => {
+        if (periods.length === 0) return null;
 
-        // Prefer the active period, otherwise the newest one.
-        const defaultPeriod =
+        return (
             periods.find((period) => period.is_active) ||
             periods.reduce((latest, period) =>
                 period.id > latest.id ? period : latest
-            );
+            )
+        );
+    }, [periods]);
 
-        setSelectedSession(defaultPeriod.academic_year);
-        setSelectedTerm(defaultPeriod.term);
-    }, [periods, selectedSession]);
+    const selectedSession = pickedSession || defaultPeriod?.academic_year || "";
 
     const sessions = useMemo(
         () =>
@@ -94,6 +97,15 @@ function StudentResults() {
             ),
         [periods, selectedSession]
     );
+
+    const fallbackTerm =
+        defaultPeriod && defaultPeriod.academic_year === selectedSession
+            ? defaultPeriod.term
+            : terms[0]?.term;
+
+    const selectedTerm = terms.some((period) => period.term === pickedTerm)
+        ? pickedTerm
+        : fallbackTerm || "";
 
     const selectedPeriod = periods.find(
         (period) =>
@@ -120,8 +132,8 @@ function StudentResults() {
             periods.filter((period) => period.academic_year === session)
         )[0];
 
-        setSelectedSession(session);
-        setSelectedTerm(firstTerm ? firstTerm.term : "");
+        setPickedSession(session);
+        setPickedTerm(firstTerm ? firstTerm.term : "");
     };
 
 
@@ -259,7 +271,7 @@ function StudentResults() {
                                 id="student-term"
                                 value={selectedTerm}
                                 onChange={(event) =>
-                                    setSelectedTerm(event.target.value)
+                                    setPickedTerm(event.target.value)
                                 }
                                 disabled={terms.length === 0}
                             >

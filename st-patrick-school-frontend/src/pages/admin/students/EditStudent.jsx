@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -42,6 +41,8 @@ const EditStudent = () => {
     // LOCAL STATE
     // ======================================
 
+    // Becomes true once the first request for this page has finished,
+    // so the error screen never flashes before the data arrives.
     const [hasRequested, setHasRequested] = useState(false);
 
     const [student, setStudent] = useState({
@@ -70,24 +71,33 @@ const EditStudent = () => {
     // ======================================
 
     useEffect(() => {
-        setHasRequested(true);
+        let active = true;
 
         dispatch(clearSelectedStudent());
-        dispatch(fetchStudentById(id));
+
+        dispatch(fetchStudentById(id)).finally(() => {
+            if (active) setHasRequested(true);
+        });
 
         return () => {
+            active = false;
             dispatch(clearSelectedStudent());
         };
     }, [dispatch, id]);
 
     // ======================================
     // POPULATE FORM
+    // (done during render when the record arrives, not in an effect)
     // ======================================
 
-    useEffect(() => {
-        if (!selectedStudent || String(selectedStudent.id) !== String(id)) {
-            return;
-        }
+    const [syncedStudent, setSyncedStudent] = useState(null);
+
+    if (
+        selectedStudent &&
+        String(selectedStudent.id) === String(id) &&
+        selectedStudent !== syncedStudent
+    ) {
+        setSyncedStudent(selectedStudent);
 
         setStudent({
             full_name: selectedStudent.full_name || "",
@@ -98,7 +108,7 @@ const EditStudent = () => {
                 : "",
             class_name: selectedStudent.class_name || ""
         });
-    }, [selectedStudent, id]);
+    }
 
     // ======================================
     // HANDLE INPUT CHANGES

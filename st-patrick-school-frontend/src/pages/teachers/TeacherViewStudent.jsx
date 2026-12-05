@@ -85,6 +85,17 @@ function TeacherViewStudent() {
     const [loadingAttendance, setLoadingAttendance] = useState(false);
     const [attendanceError, setAttendanceError] = useState("");
 
+    // Reset to the first page when the student or range changes.
+    // Done during render (not in an effect), which also avoids one
+    // wasted request for the old page number.
+    const resetKey = `${studentId}|${startDate}|${endDate}`;
+    const [prevResetKey, setPrevResetKey] = useState(resetKey);
+
+    if (prevResetKey !== resetKey) {
+        setPrevResetKey(resetKey);
+        setPage(1);
+    }
+
     useEffect(() => {
         dispatch(fetchMyStudentsThunk());
     }, [dispatch]);
@@ -110,11 +121,6 @@ function TeacherViewStudent() {
         studentsStatus === "idle" || studentsStatus === "loading";
 
     const rangeIsValid = startDate && endDate && startDate <= endDate;
-
-    // Reset to the first page when the student or range changes.
-    useEffect(() => {
-        setPage(1);
-    }, [studentId, startDate, endDate]);
 
     useEffect(() => {
         if (!apiStudentId || !rangeIsValid) return;

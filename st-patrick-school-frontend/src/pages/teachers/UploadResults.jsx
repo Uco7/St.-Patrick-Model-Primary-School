@@ -56,14 +56,21 @@ function UploadResults() {
         [teacher]
     );
 
-    const [selectedClassId, setSelectedClassId] = useState(
+    // What the teacher picked. Until they pick something, the defaults
+    // below (first class, requested or current period, requested student)
+    // are derived during render, so no effect has to copy them into state.
+    const [pickedClassId, setPickedClassId] = useState(
         searchParams.get("class_id") || ""
     );
-    const [academicSession, setAcademicSession] = useState("");
-    const [selectedTerm, setSelectedTerm] = useState("");
-    const [selectedStudentId, setSelectedStudentId] = useState("");
-    const [lockedSubjects, setLockedSubjects] = useState({});
-    const [lockInfoKey, setLockInfoKey] = useState("");
+    const [pickedSession, setPickedSession] = useState("");
+    const [pickedTerm, setPickedTerm] = useState("");
+    // null = not chosen yet (the student from the URL is used, if any).
+    const [pickedStudentId, setPickedStudentId] = useState(null);
+
+    // Approved/published subject info, stored with the class and period
+    // it was loaded for so stale data is never used.
+    const [lockInfo, setLockInfo] = useState({ key: "", subjects: {} });
+
     const [students, setStudents] = useState([]);
     const [resultsBySubject, setResultsBySubject] = useState({});
     const [scores, setScores] = useState({});
@@ -73,14 +80,42 @@ function UploadResults() {
     const [message, setMessage] = useState(null);
     const [reloadKey, setReloadKey] = useState(0);
 
+    const selectedClassId =
+        pickedClassId || (classes[0] ? String(classes[0].class_id) : "");
+
     const academicSessions = useMemo(
         () => [...new Set(periods.map((period) => period.academic_year).filter(Boolean))],
         [periods]
     );
+
+    // The period from the URL, otherwise the current one, otherwise the first.
+    const defaultPeriod = useMemo(() => {
+        if (!periods.length) return null;
+
+        const requestedId = searchParams.get("academic_period_id");
+        const requestedPeriod = periods.find(
+            (period) => String(getPeriodId(period)) === String(requestedId)
+        );
+
+        return requestedPeriod || periods.find(isCurrentPeriod) || periods[0];
+    }, [periods, searchParams]);
+
+    const academicSession = pickedSession || defaultPeriod?.academic_year || "";
+
     const terms = useMemo(
         () => periods.filter((period) => period.academic_year === academicSession),
         [periods, academicSession]
     );
+
+    const fallbackTerm =
+        defaultPeriod && defaultPeriod.academic_year === academicSession
+            ? defaultPeriod.term
+            : (terms.find(isCurrentPeriod) || terms[0])?.term;
+
+    const selectedTerm = terms.some((period) => period.term === pickedTerm)
+        ? pickedTerm
+        : fallbackTerm || "";
+
     const selectedPeriod = periods.find(
         (period) =>
             period.academic_year === academicSession && period.term === selectedTerm
@@ -95,10 +130,41 @@ function UploadResults() {
         ),
         [assignedSubjects, selectedClassId]
     );
-    const lockReady = lockInfoKey === `${selectedClassId}:${academicPeriodId}`;
+
+    const lockKey = `${selectedClassId}:${academicPeriodId}`;
+    const lockReady =
+        Boolean(selectedClassId && academicPeriodId) && lockInfo.key === lockKey;
+    const lockedSubjects = lockReady ? lockInfo.subjects : {};
+
+    // Clear the entry data whenever the class/period it belongs to changes
+    // (or stops being ready). Done during render, not in an effect.
+    const canLoad = Boolean(
+        selectedClassId && academicPeriodId && lockReady && classSubjects.length
+    );
+    const entryKey = canLoad ? `${selectedClassId}:${academicPeriodId}` : "";
+    const [prevEntryKey, setPrevEntryKey] = useState(entryKey);
+
+    if (prevEntryKey !== entryKey) {
+        setPrevEntryKey(entryKey);
+        setStudents([]);
+        setResultsBySubject({});
+        setScores({});
+        setLoading(entryKey !== "");
+    }
+
+    // The student chosen in the list, or the one named in the URL.
+    const requestedStudentId = searchParams.get("student_id");
+    const requestedStudentFound =
+        Boolean(requestedStudentId) &&
+        students.some(
+            (student) =>
+                String(student.id ?? student.student_id) === requestedStudentId
+        );
+    const selectedStudentId =
+        pickedStudentId ?? (requestedStudentFound ? requestedStudentId : "");
 
     const resetEntry = () => {
-        setSelectedStudentId("");
+        setPickedStudentId("");
         setScores({});
         setMessage(null);
     };
@@ -108,51 +174,12 @@ function UploadResults() {
         dispatch(fetchMySubmissionsThunk());
     }, [dispatch]);
 
+    // Load which subjects are already approved or published.
     useEffect(() => {
-        if (!selectedClassId && classes.length) {
-            setSelectedClassId(String(classes[0].class_id));
-        }
-    }, [classes, selectedClassId]);
-
-    useEffect(() => {
-        if (!academicSession && periods.length) {
-            const requestedId = searchParams.get("academic_period_id");
-            const requestedPeriod = periods.find(
-                (period) => String(getPeriodId(period)) === String(requestedId)
-            );
-            const current = requestedPeriod || periods.find(isCurrentPeriod) || periods[0];
-            setAcademicSession(current.academic_year || "");
-            setSelectedTerm(current.term || "");
-        }
-    }, [periods, academicSession, searchParams]);
-
-    useEffect(() => {
-        const requestedStudentId = searchParams.get("student_id");
-        if (requestedStudentId && students.some((student) =>
-            String(student.id ?? student.student_id) === requestedStudentId
-        )) {
-            setSelectedStudentId(requestedStudentId);
-        }
-    }, [students, searchParams]);
-
-    useEffect(() => {
-        if (!academicSession || !terms.length) return;
-        if (!terms.some((period) => period.term === selectedTerm)) {
-            const current = terms.find(isCurrentPeriod) || terms[0];
-            setSelectedTerm(current.term || "");
-        }
-    }, [academicSession, terms, selectedTerm]);
-
-    useEffect(() => {
-        if (!selectedClassId || !academicPeriodId) {
-            setLockInfoKey("");
-            setLockedSubjects({});
-            return;
-        }
+        if (!selectedClassId || !academicPeriodId) return undefined;
 
         let cancelled = false;
         const key = `${selectedClassId}:${academicPeriodId}`;
-        setLockInfoKey("");
 
         getClassApprovedResults({
             class_id: Number(selectedClassId),
@@ -160,49 +187,49 @@ function UploadResults() {
         })
             .then((data) => {
                 if (cancelled) return;
-                setLockedSubjects(Object.fromEntries(
-                    (data.subjects || []).map((subject) => [
-                        String(subject.subject_id), subject.status
-                    ])
-                ));
+                setLockInfo({
+                    key,
+                    subjects: Object.fromEntries(
+                        (data.subjects || []).map((subject) => [
+                            String(subject.subject_id), subject.status
+                        ])
+                    )
+                });
             })
             .catch(() => {
-                if (!cancelled) setLockedSubjects({});
-            })
-            .finally(() => {
-                if (!cancelled) setLockInfoKey(key);
+                if (!cancelled) setLockInfo({ key, subjects: {} });
             });
 
         return () => { cancelled = true; };
     }, [selectedClassId, academicPeriodId, reloadKey]);
 
+    // Load the students and every assigned subject's scores.
     useEffect(() => {
-        if (!selectedClassId || !academicPeriodId || !lockReady || !classSubjects.length) {
-            setStudents([]);
-            setResultsBySubject({});
-            setScores({});
-            setLoading(false);
-            return;
-        }
+        if (!canLoad) return undefined;
 
         let cancelled = false;
-        setLoading(true);
 
-        Promise.all(classSubjects.map(async (subject) => {
-            const rows = await getSubjectResults(
-                subject.class_subject_id,
-                academicPeriodId
-            );
-            return [String(subject.class_subject_id), rows.map((row) => ({
-                ...row,
-                ca_score: toInput(row.ca_score),
-                exam_score: toInput(row.exam_score)
-            }))];
-        }))
-            .then((entries) => {
+        const load = async () => {
+            setLoading(true);
+
+            try {
+                const entries = await Promise.all(classSubjects.map(async (subject) => {
+                    const rows = await getSubjectResults(
+                        subject.class_subject_id,
+                        academicPeriodId
+                    );
+                    return [String(subject.class_subject_id), rows.map((row) => ({
+                        ...row,
+                        ca_score: toInput(row.ca_score),
+                        exam_score: toInput(row.exam_score)
+                    }))];
+                }));
+
                 if (cancelled) return;
+
                 const nextResults = Object.fromEntries(entries);
                 const firstRows = entries[0]?.[1] || [];
+
                 setResultsBySubject(nextResults);
                 setStudents(firstRows.map((row) => ({
                     id: row.student_id,
@@ -215,24 +242,25 @@ function UploadResults() {
                         { ca: row.ca_score, exam: row.exam_score }
                     ])
                 )));
-            })
-            .catch((error) => {
-                if (!cancelled) {
-                    setStudents([]);
-                    setResultsBySubject({});
-                    setScores({});
-                    setMessage({
-                        type: "error",
-                        text: getApiMessage(error, "Could not load the class results.")
-                    });
-                }
-            })
-            .finally(() => {
+            } catch (error) {
+                if (cancelled) return;
+
+                setStudents([]);
+                setResultsBySubject({});
+                setScores({});
+                setMessage({
+                    type: "error",
+                    text: getApiMessage(error, "Could not load the class results.")
+                });
+            } finally {
                 if (!cancelled) setLoading(false);
-            });
+            }
+        };
+
+        load();
 
         return () => { cancelled = true; };
-    }, [selectedClassId, academicPeriodId, lockReady, classSubjects, reloadKey]);
+    }, [canLoad, selectedClassId, academicPeriodId, classSubjects, reloadKey]);
 
     const selectedStudent = students.find(
         (student) => String(student.id) === selectedStudentId
@@ -439,8 +467,8 @@ function UploadResults() {
                         <div className="results-form-group">
                             <label htmlFor="teacher-session">Academic Session</label>
                             <select id="teacher-session" value={academicSession} disabled={!periods.length || saving || submitting} onChange={(event) => {
-                                setAcademicSession(event.target.value);
-                                setSelectedTerm("");
+                                setPickedSession(event.target.value);
+                                setPickedTerm("");
                                 resetEntry();
                             }}>
                                 <option value="">Select Academic Session</option>
@@ -450,7 +478,7 @@ function UploadResults() {
                         <div className="results-form-group">
                             <label htmlFor="teacher-term">Term</label>
                             <select id="teacher-term" value={selectedTerm} disabled={!academicSession || saving || submitting} onChange={(event) => {
-                                setSelectedTerm(event.target.value);
+                                setPickedTerm(event.target.value);
                                 resetEntry();
                             }}>
                                 <option value="">Select Term</option>
@@ -460,7 +488,7 @@ function UploadResults() {
                         <div className="results-form-group">
                             <label htmlFor="teacher-class">Class / Stream</label>
                             <select id="teacher-class" value={selectedClassId} disabled={!classes.length || saving || submitting} onChange={(event) => {
-                                setSelectedClassId(event.target.value);
+                                setPickedClassId(event.target.value);
                                 resetEntry();
                             }}>
                                 <option value="">Select Class</option>
@@ -489,7 +517,7 @@ function UploadResults() {
                                         <td data-label="S/N">{index + 1}</td>
                                         <td data-label="Student" className="results-subject-cell">{student.full_name}</td>
                                         <td data-label="Admission No.">{student.admission_number}</td>
-                                        <td className="results-action-cell"><button type="button" onClick={() => { setSelectedStudentId(String(student.id)); setMessage(null); }}><BookOpen size={16} /> Enter Results</button></td>
+                                        <td className="results-action-cell"><button type="button" onClick={() => { setPickedStudentId(String(student.id)); setMessage(null); }}><BookOpen size={16} /> Enter Results</button></td>
                                     </tr>)}</tbody>
                                 </table>
                             </div>
@@ -513,7 +541,7 @@ function UploadResults() {
                             </div>
                         )}
                         <div className="results-toolbar results-no-print">
-                            <button type="button" className="results-back-button" onClick={() => setSelectedStudentId("")} disabled={saving || submitting}>
+                            <button type="button" className="results-back-button" onClick={() => setPickedStudentId("")} disabled={saving || submitting}>
                                 <ArrowLeft size={18} /> Back to Students
                             </button>
                             <div className="results-toolbar-actions">
@@ -593,7 +621,7 @@ function UploadResults() {
                                 <button type="button" onClick={handleSaveStudent} disabled={saving || submitting || loading || !selectedEditableSubjects.length}>
                                     <Upload size={16} /> {saving ? "Saving Results..." : "Save Student Results"}
                                 </button>
-                                <button type="button" className="results-secondary-action" onClick={() => setSelectedStudentId("")} disabled={saving || submitting}>
+                                <button type="button" className="results-secondary-action" onClick={() => setPickedStudentId("")} disabled={saving || submitting}>
                                     Back to Students
                                 </button>
                             </div>
