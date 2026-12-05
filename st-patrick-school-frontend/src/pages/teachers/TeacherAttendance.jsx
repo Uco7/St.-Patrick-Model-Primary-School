@@ -28,7 +28,13 @@ function TeacherAttendance() {
 
     const today = getTodayInLagos();
 
-    const [selectedClassId, setSelectedClassId] = useState("");
+    // The class the teacher picked. Until they pick one, the first
+    // assigned class is used (derived, so no effect is needed).
+    const [pickedClassId, setPickedClassId] = useState("");
+
+    const selectedClassId =
+        pickedClassId || (classes[0] ? String(classes[0].class_id) : "");
+
     const [attendanceDate, setAttendanceDate] = useState(today);
 
     const [students, setStudents] = useState([]);
@@ -37,13 +43,6 @@ function TeacherAttendance() {
     const [dirty, setDirty] = useState(false);
     const [message, setMessage] = useState(null);
     const [reloadKey, setReloadKey] = useState(0);
-
-    // Default to the first assigned class.
-    useEffect(() => {
-        if (!selectedClassId && classes.length > 0) {
-            setSelectedClassId(String(classes[0].class_id));
-        }
-    }, [classes, selectedClassId]);
 
     // Load the class register whenever the class or date changes.
     useEffect(() => {
@@ -97,7 +96,7 @@ function TeacherAttendance() {
         if (!confirmDiscard()) return;
 
         setMessage(null);
-        setSelectedClassId(event.target.value);
+        setPickedClassId(event.target.value);
     };
 
     const handleDateChange = (event) => {
