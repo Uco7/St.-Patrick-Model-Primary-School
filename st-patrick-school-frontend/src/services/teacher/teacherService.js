@@ -175,7 +175,7 @@ export const getTeacherPeriods = async () => {
 export const getAllMyStudents = async () => {
     const students = [];
     let page = 1;
-    let totalPages = 1;
+    let totalPages;
 
     do {
         const response = await api.get("/my-class/students", {

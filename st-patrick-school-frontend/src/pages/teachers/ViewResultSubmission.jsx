@@ -1,6 +1,5 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
 
 import {
@@ -83,7 +82,6 @@ function ViewResultSubmission() {
     const [busy, setBusy] = useState(false);
 
     const [message, setMessage] = useState(null);
-    const [editMode, setEditMode] = useState(false);
 
 
     // ========================================
@@ -122,9 +120,6 @@ function ViewResultSubmission() {
         let cancelled = false;
 
         const initialize = async () => {
-            setLoading(true);
-            setError("");
-
             try {
                 await load();
             } catch (requestError) {
@@ -394,10 +389,7 @@ function ViewResultSubmission() {
         try {
             const outcome = await saveChanges();
 
-            setMessage({
-                type: outcome.failed.length > 0 ? "error" : "success",
-                text: describeSave(outcome)
-            });
+            setMessage(describeSave(outcome));
 
         } catch (requestError) {
             setMessage({
@@ -451,10 +443,7 @@ function ViewResultSubmission() {
             const outcome = await saveChanges();
 
             if (outcome.failed.length > 0) {
-                setMessage({
-                    type: "error",
-                    text: describeSave(outcome)
-                });
+                setMessage(describeSave(outcome));
 
                 return;
             }
@@ -469,8 +458,6 @@ function ViewResultSubmission() {
             dispatch(
                 fetchMySubmissionsThunk({ force: true })
             );
-
-            setEditMode(false);
 
             setMessage({
                 type: "success",
