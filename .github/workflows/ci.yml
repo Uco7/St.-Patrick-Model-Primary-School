@@ -1,0 +1,46 @@
+name: St Patrick Model Primary School Ci
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+jobs:
+    frontend_ci:
+        name: Frontend Ci
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+            - name: Set Up Node.js
+              uses: actions/setup-node@v4
+              with:
+                node-version: 22
+                cache: npm
+                cache-dependency-path: st-patrick-school-frontend/package-lock.json
+            - name: Install frontend dependencies
+              run: npm ci
+              working-directory: ./st-patrick-school-frontend
+            - name: Frontend lint check
+              run: npm run lint
+              working-directory: ./st-patrick-school-frontend
+            - name: Frontend Application  Build
+              run: npm run build
+              working-directory: ./st-patrick-school-frontend
+    backend_ci:
+        name: Backend Ci
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v4
+            - name: Set Up Node.js
+              uses: actions/setup-node@v4
+              with: 
+                node-version: 22
+                cache: npm
+                cache-dependency-path: backend/package-lock.json
+            - name: Install backend dependacies    
+              run: npm ci 
+              working-directory: ./backend
+
