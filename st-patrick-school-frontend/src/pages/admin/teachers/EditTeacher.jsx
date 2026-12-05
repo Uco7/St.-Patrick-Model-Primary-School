@@ -55,12 +55,16 @@ const getInitials = (name = "") =>
         .join("")
         .toUpperCase() || "?";
 
+
+// ========================================
+// MAIN PAGE
+// ========================================
+
 function EditTeacher() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const { id } = useParams();
 
-    // Redux state
     const {
         selectedTeacher,
         detailsLoading,
@@ -68,18 +72,6 @@ function EditTeacher() {
         updating,
         updateError
     } = useSelector((state) => state.teacherManagement);
-
-    // Form state
-    const [formData, setFormData] = useState({
-        full_name: "",
-        email: "",
-        gender: "Male",
-        classes: [],
-        subjects: [],
-        status: "active"
-    });
-
-    const [formError, setFormError] = useState("");
 
     // Fetch teacher information
     useEffect(() => {
@@ -90,19 +82,87 @@ function EditTeacher() {
         };
     }, [dispatch, id]);
 
-    // Populate form when teacher information is retrieved
-    useEffect(() => {
-        if (!selectedTeacher) return;
+    // Loading state
+    if (detailsLoading) {
+        return (
+            <AdminLayout>
+                <div className="teacher-management-page">
+                    <div className="teacher-empty-state">
+                        Loading teacher information...
+                    </div>
+                </div>
+            </AdminLayout>
+        );
+    }
 
-        setFormData({
-            full_name: selectedTeacher.full_name || "",
-            email: selectedTeacher.email || "",
-            gender: selectedTeacher.gender || "Male",
-            classes: selectedTeacher.class_name || [],
-            subjects: selectedTeacher.subjects || [],
-            status: selectedTeacher.status?.toLowerCase() || "active"
-        });
-    }, [selectedTeacher]);
+    // Error state
+    if (detailsError || !selectedTeacher) {
+        return (
+            <AdminLayout>
+                <div className="teacher-management-page">
+
+                    <div className="teacher-page-heading">
+                        <div>
+                            <h2>Edit Teacher</h2>
+                            <p>Unable to load teacher information.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            className="teacher-back-btn"
+                            onClick={() => navigate("/admin/teachers")}
+                        >
+                            <ArrowLeft size={17} />
+                            Back to Teachers
+                        </button>
+                    </div>
+
+                    <div className="teacher-empty-state">
+                        {detailsError || "No teacher found with this ID."}
+                    </div>
+
+                </div>
+            </AdminLayout>
+        );
+    }
+
+    // Render the form only after teacher information is available.
+    return (
+        <EditTeacherForm
+            key={id}
+            id={id}
+            selectedTeacher={selectedTeacher}
+            updating={updating}
+            updateError={updateError}
+        />
+    );
+}
+
+
+// ========================================
+// TEACHER EDIT FORM
+// ========================================
+
+function EditTeacherForm({
+    id,
+    selectedTeacher,
+    updating,
+    updateError
+}) {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
+    // Initialize form directly from the loaded teacher.
+    const [formData, setFormData] = useState(() => ({
+        full_name: selectedTeacher.full_name || "",
+        email: selectedTeacher.email || "",
+        gender: selectedTeacher.gender || "Male",
+        classes: selectedTeacher.class_name || [],
+        subjects: selectedTeacher.subjects || [],
+        status: selectedTeacher.status?.toLowerCase() || "active"
+    }));
+
+    const [formError, setFormError] = useState("");
 
     // Handle input changes
     const handleChange = (event) => {
@@ -112,6 +172,8 @@ function EditTeacher() {
             ...previousData,
             [name]: value
         }));
+
+        setFormError("");
     };
 
     // Add or remove classes and subjects
@@ -126,6 +188,8 @@ function EditTeacher() {
                     : [...previousData[field], item]
             };
         });
+
+        setFormError("");
     };
 
     // Save teacher information
@@ -172,50 +236,6 @@ function EditTeacher() {
             );
         }
     };
-
-    // Loading state
-    if (detailsLoading) {
-        return (
-            <AdminLayout>
-                <div className="teacher-management-page">
-                    <div className="teacher-empty-state">
-                        Loading teacher information...
-                    </div>
-                </div>
-            </AdminLayout>
-        );
-    }
-
-    // Error state
-    if (detailsError || !selectedTeacher) {
-        return (
-            <AdminLayout>
-                <div className="teacher-management-page">
-
-                    <div className="teacher-page-heading">
-                        <div>
-                            <h2>Edit Teacher</h2>
-                            <p>Unable to load teacher information.</p>
-                        </div>
-
-                        <button
-                            type="button"
-                            className="teacher-back-btn"
-                            onClick={() => navigate("/admin/teachers")}
-                        >
-                            <ArrowLeft size={17} />
-                            Back to Teachers
-                        </button>
-                    </div>
-
-                    <div className="teacher-empty-state">
-                        {detailsError || "No teacher found with this ID."}
-                    </div>
-
-                </div>
-            </AdminLayout>
-        );
-    }
 
     return (
         <AdminLayout>
