@@ -154,7 +154,7 @@ import {
 // Routes
 import studentPostRoute from "./src/routes/studentsPostRoute.js";
 import studentsGetRoute from "./src/routes/studentsGetRoutes.js";
-import adminPostRoute from "./src/routes/adminPostROute.js";
+import adminPostRoute from "./src/routes/adminPostRoute.js";
 import adminGetRoute from "./src/routes/adminGetRoute.js";
 import teachersPostRoute from "./src/routes/teachersPostRoute.js";
 import teachersGetRoute from "./src/routes/teachersGetRoute.js";
