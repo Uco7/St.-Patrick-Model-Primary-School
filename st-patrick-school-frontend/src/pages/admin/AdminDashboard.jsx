@@ -1,4 +1,3 @@
-
 import {
     Users,
     GraduationCap,
@@ -10,10 +9,10 @@ import {
     FileText
 } from "lucide-react";
 
-import { useEffect} from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useDispatch,useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import "../../styles/adminDashboard.css";
 import AdminLayout from "../../components/AdminLayout";
 import StatCard from "../../components/StatCard";
@@ -26,64 +25,58 @@ import {
 } from "../../features/adminDashboard/adminDashboardSlice";
 
 
-
 function AdminDashboard() {
     const navigate = useNavigate();
-    const dispatch=useDispatch()
-    const {
-    statistics,
-    loading,
-    error,
-    attendanceSummary,
-    attendanceLoading,
-    attendanceError
-} = useSelector((state) => state.adminDashboard);
-    
+    const dispatch = useDispatch();
 
-   
+    const {
+        statistics,
+        loading,
+        error,
+        attendanceSummary,
+        attendanceLoading,
+        attendanceError
+    } = useSelector((state) => state.adminDashboard);
 
     // Fetch dashboard statistics from the backend
-  useEffect(() => {
-    dispatch(fetchAdminStatistics());
+    useEffect(() => {
+        dispatch(fetchAdminStatistics());
 
-    dispatch(fetchDailyAttendanceSummary(
-        new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Africa/Lagos"
-        }).format(new Date())
-    ));
-}, [dispatch]);
+        dispatch(
+            fetchDailyAttendanceSummary(
+                new Intl.DateTimeFormat("en-CA", {
+                    timeZone: "Africa/Lagos"
+                }).format(new Date())
+            )
+        );
+    }, [dispatch]);
 
     // Total students returned by the backend
     const totalStudents =
         statistics?.data?.overview?.students?.total ?? 0;
-        // Total teachers returned by the backend
-const totalTeachers =
-    statistics?.data?.overview?.teachers?.total ?? 0;
-    // Total number of classes
-const totalClasses =
-    statistics?.data?.studentsByClass?.length ?? 0;
-  const presentToday =
-    attendanceSummary?.data?.present_records ?? 0;
+
+    // Total teachers returned by the backend
+    const totalTeachers =
+        statistics?.data?.overview?.teachers?.total ?? 0;
+
+    const presentToday =
+        attendanceSummary?.data?.present_records ?? 0;
+
     const attendancePercentage =
-    attendanceSummary?.data?.attendance_percentage ?? 0;
+        attendanceSummary?.data?.attendance_percentage ?? 0;
 
-const absentToday =
-    attendanceSummary?.data?.absent_records ?? 0;
-
-const notMarkedToday =
-    attendanceSummary?.data?.unmarked_records ?? 0;
     const currentMonth = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Lagos",
-    year: "numeric",
-    month: "2-digit"
-}).format(new Date());
+        timeZone: "Africa/Lagos",
+        year: "numeric",
+        month: "2-digit"
+    }).format(new Date());
 
-const newStudentsThisMonth =
-    Number(
-        statistics?.data?.monthlyEnrollment?.find(
-            (item) => item.month === currentMonth
-        )?.total_students_registered_per_month
-    ) || 0;
+    const newStudentsThisMonth =
+        Number(
+            statistics?.data?.monthlyEnrollment?.find(
+                (item) => item.month === currentMonth
+            )?.total_students_registered_per_month
+        ) || 0;
 
     return (
         <AdminLayout>
@@ -104,7 +97,7 @@ const newStudentsThisMonth =
                         icon={Users}
                     />
 
-                   <StatCard
+                    <StatCard
                         title="Total Teachers"
                         value={
                             loading
@@ -116,7 +109,7 @@ const newStudentsThisMonth =
                         icon={GraduationCap}
                     />
 
-                  <StatCard
+                    <StatCard
                         title="Today Students Present "
                         value={
                             attendanceLoading
@@ -127,6 +120,7 @@ const newStudentsThisMonth =
                         }
                         icon={ClipboardCheck}
                     />
+
                     <StatCard
                         title="New Students This Month"
                         value={
@@ -138,8 +132,6 @@ const newStudentsThisMonth =
                         }
                         icon={School}
                     />
-
-                    
 
                 </section>
 
@@ -222,34 +214,32 @@ const newStudentsThisMonth =
                                     : attendanceSummary?.data?.unmarked_records ?? 0
                         }
                     />
-                    
-                        <div className="dashboard-panel">
-                            <div className="panel-heading">
-                                <h3>Attendance Percentage</h3>
-                                <p>Today's overall school attendance</p>
-                            </div>
 
-                            <h2 className="attendance-percentage-value">
-                                {attendanceLoading
-                                    ? "Loading..."
-                                    : attendanceError
-                                        ? "—"
-                                        : `${attendancePercentage}%`}
-                            </h2>
-
-                            <div className="attendance-progress">
-                                <div
-                                    className="attendance-progress-fill"
-                                    style={{
-                                        width: `${attendanceLoading || attendanceError
-                                            ? 0
-                                            : attendancePercentage}%`
-                                    }}
-                                />
-                            </div>
+                    <div className="dashboard-panel">
+                        <div className="panel-heading">
+                            <h3>Attendance Percentage</h3>
+                            <p>Today's overall school attendance</p>
                         </div>
 
+                        <h2 className="attendance-percentage-value">
+                            {attendanceLoading
+                                ? "Loading..."
+                                : attendanceError
+                                    ? "—"
+                                    : `${attendancePercentage}%`}
+                        </h2>
 
+                        <div className="attendance-progress">
+                            <div
+                                className="attendance-progress-fill"
+                                style={{
+                                    width: `${attendanceLoading || attendanceError
+                                        ? 0
+                                        : attendancePercentage}%`
+                                }}
+                            />
+                        </div>
+                    </div>
 
                     <Notices notices={[]} />
 

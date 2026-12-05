@@ -149,8 +149,20 @@ function ResultSubmissions() {
         [periods]
     );
 
-    const [classId, setClassId] = useState("");
-    const [periodId, setPeriodId] = useState("");
+    // What the teacher picked. Until they pick, the first class and the
+    // current academic period are used (derived, so no effect is needed).
+    const [selectedClassId, setSelectedClassId] = useState("");
+    const [selectedPeriodId, setSelectedPeriodId] = useState("");
+
+    const classId =
+        selectedClassId || (classes[0] ? String(classes[0].class_id) : "");
+
+    const defaultPeriod = periodList.find(isCurrentPeriod) || periodList[0];
+
+    const periodId =
+        selectedPeriodId ||
+        (defaultPeriod ? String(getPeriodId(defaultPeriod)) : "");
+
     const [overview, setOverview] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -166,26 +178,18 @@ function ResultSubmissions() {
     const [savingKey, setSavingKey] = useState(null);
     const [correctionBusy, setCorrectionBusy] = useState(false);
 
+    // A different student starts with no unsaved edits.
+    const [editsFor, setEditsFor] = useState(selectedId);
+
+    if (editsFor !== selectedId) {
+        setEditsFor(selectedId);
+        setEdits({});
+    }
+
     // Load the academic periods once.
     useEffect(() => {
         dispatch(fetchTeacherPeriodsThunk());
     }, [dispatch]);
-
-    // Default to the teacher's first class.
-    useEffect(() => {
-        if (!classId && classes.length > 0) {
-            setClassId(String(classes[0].class_id));
-        }
-    }, [classes, classId]);
-
-    // Default to the current academic period.
-    useEffect(() => {
-        if (periodId || periodList.length === 0) return;
-
-        const current = periodList.find(isCurrentPeriod) || periodList[0];
-
-        setPeriodId(String(getPeriodId(current)));
-    }, [periodList, periodId]);
 
     // Load the student overview whenever the class or period changes.
     useEffect(() => {
@@ -224,11 +228,6 @@ function ResultSubmissions() {
             cancelled = true;
         };
     }, [classId, periodId]);
-
-    // A different student starts with no unsaved edits.
-    useEffect(() => {
-        setEdits({});
-    }, [selectedId]);
 
     // Close the details window with the Escape key.
     useEffect(() => {
@@ -411,7 +410,8 @@ function ResultSubmissions() {
 
             if (outcome.failed.length === 0) {
                 setEdits((existing) => {
-                    const { [key]: removed, ...rest } = existing;
+                    const rest = { ...existing };
+                    delete rest[key];
 
                     return rest;
                 });
@@ -776,7 +776,9 @@ function ResultSubmissions() {
                     <div style={filterRowStyle}>
                         <select
                             value={classId}
-                            onChange={(event) => setClassId(event.target.value)}
+                            onChange={(event) =>
+                                setSelectedClassId(event.target.value)
+                            }
                             aria-label="Class"
                         >
                             {classes.length === 0 && (
@@ -791,7 +793,9 @@ function ResultSubmissions() {
 
                         <select
                             value={periodId}
-                            onChange={(event) => setPeriodId(event.target.value)}
+                            onChange={(event) =>
+                                setSelectedPeriodId(event.target.value)
+                            }
                             aria-label="Academic period"
                         >
                             {periodList.length === 0 && (

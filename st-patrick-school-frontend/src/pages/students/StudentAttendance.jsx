@@ -62,7 +62,7 @@ function StudentAttendance() {
         (state) => state.studentPortal
     );
 
-    const monthOptions = useMemo(buildMonthOptions, []);
+    const monthOptions = useMemo(() => buildMonthOptions(), []);
     const [selectedMonth, setSelectedMonth] = useState(monthOptions[0].value);
 
     const loadAttendance = () =>

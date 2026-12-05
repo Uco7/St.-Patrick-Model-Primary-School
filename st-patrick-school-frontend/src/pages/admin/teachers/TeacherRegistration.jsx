@@ -204,13 +204,6 @@ function TeacherRegistration() {
         );
     };
 
-    // Get assignment for a class
-    const getClassAssignment = (classId) => {
-        return formData.class_assignments.find(
-            (item) => Number(item.class_id) === Number(classId)
-        );
-    };
-
     // Submit registration
     const handleSubmit = async (event) => {
         event.preventDefault();
