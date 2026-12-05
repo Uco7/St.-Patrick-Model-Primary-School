@@ -1,16 +1,19 @@
+
 import dotenv from "dotenv";
-import {Pool} from "pg";
+import { Pool } from "pg";
+
 dotenv.config();
-const connectDb=new Pool({
-    connectionString:process.env.DB_URL,
-    ssl:{
-        rejectUnauthorized:true
-    } 
-})
-connectDb.query("SELECT NOW()")
-.then((result)=>
-    {console.log("db return a current db  time server",result.rows[0]
-        
-    )})
-.catch((error)=>console.error("error connecting db",error))
-export default connectDb
+
+if (!process.env.DB_URL) {
+    throw new Error("DB_URL environment variable is missing.");
+}
+
+const connectDb = new Pool({
+    connectionString: process.env.DB_URL
+});
+
+connectDb.on("error", (error) => {
+    console.error("Unexpected PostgreSQL pool error:", error);
+});
+
+export default connectDb;
