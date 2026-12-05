@@ -124,24 +124,19 @@ function Attendance() {
 
     // LOAD CLASS ATTENDANCE
 
-    useEffect(() => {
+   useEffect(() => {
+    if (!selectedClass || !attendanceDate) {
+        return;
+    }
 
-        if (!selectedClass || !attendanceDate) {
-            return;
-        }
+    dispatch(
+        fetchClassAttendance({
+            class_name: selectedClass,
+            attendance_date: attendanceDate
+        })
+    );
 
-        dispatch(
-            fetchClassAttendance({
-                class_name: selectedClass,
-                attendance_date: attendanceDate
-            })
-        );
-
-        setErrorMessage("");
-        setSuccessMessage("");
-
-    }, [dispatch, selectedClass, attendanceDate]);
-
+}, [dispatch, selectedClass, attendanceDate]);
 
     // FILTER STUDENTS
 

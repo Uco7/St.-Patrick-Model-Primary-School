@@ -3,7 +3,6 @@ import {
     LayoutDashboard,
     Users,
     GraduationCap,
-    ClipboardCheck,
     BookOpen,
     Settings,
     CalendarCheck,
