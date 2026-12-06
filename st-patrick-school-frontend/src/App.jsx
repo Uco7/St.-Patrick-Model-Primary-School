@@ -1,3 +1,4 @@
+
 import "./App.css";
 
 import {
@@ -9,6 +10,7 @@ import {
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import AuthInitializer from "./components/AuthInitializer";
+import TeacherProtectedRoute from "./components/TeacherProtectedRoute";
 
 // Admin pages
 import AdminDashBord from "./pages/admin/AdminDashboard";
@@ -16,35 +18,39 @@ import AdminLogin from "./pages/admin/AdminLogin";
 import AdminRegistration from "./pages/admin/AdminRegistration";
 import Attendance from "./pages/admin/Attendance";
 import Results from "./pages/admin/Results";
-
-// Student and teacher registration
-import StudentRegistration from "./pages/students/StudentRegistration";
-import TeacherRegistration from "./pages/admin/teachers/TeacherRegistration";
-
-// Student pages
-import StudentLayout from "./pages/students/StudentLayout";
-import StudentDashboard from "./pages/students/StudentDashboard";
-import StudentAttendance from "./pages/students/StudentAttendance";
-import StudentResults from "./pages/students/StudentResults";
-import StudentLogin from "./pages/students/StudentLogin";
 import AdminManagement from "./pages/admin/AdminManagement";
 import ViewAdmin from "./pages/admin/ViewAdmin";
 import EditAdmin from "./pages/admin/EditAdmin";
+import ChangeAdminPassword from "./pages/admin/ChangeAdminPassword";
+
+// Student registration
+import StudentRegistration from "./pages/students/StudentRegistration";
+
+// Teacher registration and management
+import TeacherRegistration from "./pages/admin/teachers/TeacherRegistration";
 import TeacherManagement from "./pages/admin/teachers/TeacherManagement";
 import ViewTeacher from "./pages/admin/teachers/ViewTeacher";
 import EditTeacher from "./pages/admin/teachers/EditTeacher";
 import ChangeTeacherPassword from "./pages/admin/teachers/ChangeTeacherPassword";
 import TeacherStatistics from "./pages/admin/teachers/TeacherStatistics";
+
+// Student management
 import StudentManagement from "./pages/admin/students/StudentManagement";
 import ViewStudent from "./pages/admin/students/ViewStudent";
 import EditStudent from "./pages/admin/students/EditStudent";
 import StudentStatistics from "./pages/admin/students/StudentStatistics";
-
 import StudentReportCard from "./pages/admin/students/StudentReportCard";
 import StudentEndOfSession from "./pages/admin/students/StudentEndOfSession";
 import StudentGraduationHistory from "./pages/admin/students/StudentGraduationHistory";
 
-// Teacher pages
+// Student portal
+import StudentLayout from "./pages/students/StudentLayout";
+import StudentDashboard from "./pages/students/StudentDashboard";
+import StudentAttendance from "./pages/students/StudentAttendance";
+import StudentResults from "./pages/students/StudentResults";
+import StudentLogin from "./pages/students/StudentLogin";
+
+// Teacher portal
 import TeacherLogin from "./pages/teachers/TeacherLogin";
 import TeacherDashboard from "./pages/teachers/TeacherDashboard";
 import TeacherAttendance from "./pages/teachers/TeacherAttendance";
@@ -57,10 +63,11 @@ import CorrectRejectedResults from "./pages/teachers/CorrectRejectedResults";
 import ApprovedResults from "./pages/teachers/ApprovedResults";
 import TeacherViewStudent from "./pages/teachers/TeacherViewStudent";
 
-import ChangeAdminPassword from "./pages/admin/ChangeAdminPassword";
+// Admin results
 import ResultReview from "./pages/admin/ResultReview";
 import PublishedResults from "./pages/admin/PublishedResults";
-import TeacherProtectedRoute from "./components/TeacherProtectedRoute";
+
+// Public Landing Page
 import LandingPage from "./pages/LandingPage";
 
 
@@ -70,10 +77,25 @@ function App() {
       <AuthInitializer>
         <Routes>
 
-          {/* Default route */}
+          {/* ========================================
+              PUBLIC ROUTES
+          ======================================== */}
+
+          {/* Default homepage */}
           <Route
             path="/"
-            element={<Navigate to="/login" replace />}
+            element={
+              <Navigate
+                to="/st-patrick/model/primary-school"
+                replace
+              />
+            }
+          />
+
+          {/* School Landing Page */}
+          <Route
+            path="/st-patrick/model/primary-school"
+            element={<LandingPage />}
           />
 
           {/* Admin login */}
@@ -82,8 +104,25 @@ function App() {
             element={<AdminLogin />}
           />
 
-          {/* Protected admin pages */}
+          {/* Student login */}
+          <Route
+            path="/student/login"
+            element={<StudentLogin />}
+          />
+
+          {/* Teacher login */}
+          <Route
+            path="/teacher/login"
+            element={<TeacherLogin />}
+          />
+
+
+          {/* ========================================
+              PROTECTED ADMIN ROUTES
+          ======================================== */}
+
           <Route element={<ProtectedRoute />}>
+
             <Route
               path="/admin/dashboard"
               element={<AdminDashBord />}
@@ -134,27 +173,91 @@ function App() {
               element={<ChangeAdminPassword />}
             />
 
-            {/* Change a teacher's password (admin action) */}
             <Route
               path="/admin/teachers/:id/change-password"
               element={<ChangeTeacherPassword />}
             />
+
+            {/* Admin result pages */}
+            <Route
+              path="/admin/result-review"
+              element={<ResultReview />}
+            />
+
+            <Route
+              path="/admin/view-published/result"
+              element={<PublishedResults />}
+            />
+
+            {/* Teacher management */}
+            <Route
+              path="/admin/teachers"
+              element={<TeacherManagement />}
+            />
+
+            <Route
+              path="/admin/teachers/statistics"
+              element={<TeacherStatistics />}
+            />
+
+            <Route
+              path="/admin/teachers/:id/edit"
+              element={<EditTeacher />}
+            />
+
+            <Route
+              path="/admin/teachers/:id"
+              element={<ViewTeacher />}
+            />
+
+            {/* Student management */}
+            <Route
+              path="/admin/students"
+              element={<StudentManagement />}
+            />
+
+            <Route
+              path="/admin/students/statistics"
+              element={<StudentStatistics />}
+            />
+
+            <Route
+              path="/admin/students/:id/edit"
+              element={<EditStudent />}
+            />
+
+            <Route
+              path="/admin/students/:id"
+              element={<ViewStudent />}
+            />
+
+            <Route
+              path="/admin/students/:id/report-card"
+              element={<StudentReportCard />}
+            />
+
+            <Route
+              path="/admin/students/:id/end-of-session"
+              element={<StudentEndOfSession />}
+            />
+
+            <Route
+              path="/admin/students/:id/graduation-history"
+              element={<StudentGraduationHistory />}
+            />
+
           </Route>
-          {/* admin protected route end----------- */}
 
 
-          {/* Student login */}
-          <Route
-            path="/student/login"
-            element={<StudentLogin />}
-          />
+          {/* ========================================
+              STUDENT PORTAL
+          ======================================== */}
 
-          {/* Student portal: StudentLayout handles the login check,
-              sidebar and topbar, and renders each page in its <Outlet /> */}
           <Route
             path="/student"
             element={<StudentLayout />}
           >
+
             <Route
               index
               element={<Navigate to="dashboard" replace />}
@@ -174,93 +277,16 @@ function App() {
               path="results"
               element={<StudentResults />}
             />
+
           </Route>
 
 
-          {/* Admin result pages */}
-          <Route
-            path="/admin/result-review"
-            element={<ResultReview />}
-          />
+          {/* ========================================
+              PROTECTED TEACHER ROUTES
+          ======================================== */}
 
-          <Route
-            path="/admin/view-published/result"
-            element={<PublishedResults />}
-          />
-
-
-          {/* Teacher Management */}
-          <Route
-            path="/admin/teachers"
-            element={<TeacherManagement />}
-          />
-
-          {/* Teacher Statistics */}
-          <Route
-            path="/admin/teachers/statistics"
-            element={<TeacherStatistics />}
-          />
-
-          {/* Edit Teacher */}
-          <Route
-            path="/admin/teachers/:id/edit"
-            element={<EditTeacher />}
-          />
-
-          {/* View Teacher */}
-          <Route
-            path="/admin/teachers/:id"
-            element={<ViewTeacher />}
-          />
-
-          {/* Student Management */}
-          <Route
-            path="/admin/students"
-            element={<StudentManagement />}
-          />
-
-          {/* Student Statistics */}
-          <Route
-            path="/admin/students/statistics"
-            element={<StudentStatistics />}
-          />
-
-          {/* Edit Student */}
-          <Route
-            path="/admin/students/:id/edit"
-            element={<EditStudent />}
-          />
-
-          {/* View Student */}
-          <Route
-            path="/admin/students/:id"
-            element={<ViewStudent />}
-          />
-
-          <Route
-            path="/admin/students/:id/report-card"
-            element={<StudentReportCard />}
-          />
-
-          <Route
-            path="/admin/students/:id/end-of-session"
-            element={<StudentEndOfSession />}
-          />
-
-          <Route
-            path="/admin/students/:id/graduation-history"
-            element={<StudentGraduationHistory />}
-          />
-
-
-          {/* Teacher login */}
-          <Route
-            path="/teacher/login"
-            element={<TeacherLogin />}
-          />
-
-          {/* Teacher portal: TeacherProtectedRoute checks the teacher login */}
           <Route element={<TeacherProtectedRoute />}>
+
             <Route
               path="/teacher/dashboard"
               element={<TeacherDashboard />}
@@ -271,7 +297,6 @@ function App() {
               element={<MyClass />}
             />
 
-            {/* View one student (MyClass links to /teacher/students/:id) */}
             <Route
               path="/teacher/students/:studentId"
               element={<TeacherViewStudent />}
@@ -316,12 +341,23 @@ function App() {
               path="/teacher/rejected-results/:id/correct"
               element={<CorrectRejectedResults />}
             />
-          </Route>
-            <Route
-              path="/st-patrick/model/primary-school"
-              element={< LandingPage />}
-            />
 
+          </Route>
+
+
+          {/* ========================================
+              FALLBACK ROUTE
+          ======================================== */}
+
+          <Route
+            path="*"
+            element={
+              <Navigate
+                to="/st-patrick/model/primary-school"
+                replace
+              />
+            }
+          />
 
         </Routes>
       </AuthInitializer>
