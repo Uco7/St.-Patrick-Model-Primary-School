@@ -29,12 +29,12 @@ const courtyardWalkway = "/images/courtyard-walkway.jpg";
 const walkway = "/images/walkway.jpg";
 
 // Change these to match the login routes in your App.jsx.
+// Login routes matching App.jsx
 const LOGIN_ROUTES = {
     student: "/student/login",
     teacher: "/teacher/login",
-    admin: "/admin/login"
+    admin: "/login"
 };
-
 const PORTALS = [
     {
         key: "student",
