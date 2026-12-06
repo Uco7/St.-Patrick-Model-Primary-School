@@ -176,8 +176,8 @@ const PORT = process.env.PORT || 5000;
 
 // Frontend origins allowed to communicate with this backend.
 const allowedOrigins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    "https://st-patrick-model-primary-school-1.onrender.com",
+    "https://st-patrick-model-primary-school-1.onrender.com",
 
     ...(process.env.FRONTEND_URL
         ? process.env.FRONTEND_URL.split(",").map(

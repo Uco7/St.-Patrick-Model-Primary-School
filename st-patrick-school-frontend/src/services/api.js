@@ -7,7 +7,8 @@ import axios from "axios";
  */
 
 const API_BASE_URL =
-    import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
+    import.meta.env.VITE_API_URL ||
+    "https://st-patrick-model-primary-school.onrender.com/api/v1";
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -25,7 +26,7 @@ export const setupApiInterceptors = ({
     onStudentUnauthorized,
     onTeacherUnauthorized
 }) => {
-    // Avoid stacking interceptors if this runs twice (hot reload).
+    // Avoid stacking interceptors if this runs twice.
     if (interceptorId !== null) {
         api.interceptors.response.eject(interceptorId);
     }
@@ -37,7 +38,10 @@ export const setupApiInterceptors = ({
             const config = error.config || {};
             const url = config.url || "";
 
-            if (error.response?.status === 401 && !url.includes("/login")) {
+            if (
+                error.response?.status === 401 &&
+                !url.includes("/login")
+            ) {
                 if (config.portal === "teacher") {
                     onTeacherUnauthorized?.();
                 } else if (url.startsWith("/student")) {
@@ -48,7 +52,9 @@ export const setupApiInterceptors = ({
             }
 
             if (!error.response) {
-                console.error("Network error: Unable to reach the server.");
+                console.error(
+                    "Network error: Unable to reach the server."
+                );
             }
 
             return Promise.reject(error);
