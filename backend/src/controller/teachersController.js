@@ -294,13 +294,13 @@ export const teacherLoginCont = async (req, res, next) => {
         );
 
         // Store the JWT in an HttpOnly cookie.
-        res.cookie("teacherToken", result.token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
-            maxAge: 24 * 60 * 60 * 1000,
-            path: "/"
-        });
+        res.cookie("adminToken", loggedInAdmin.token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    maxAge: 24 * 60 * 60 * 1000,
+    path: "/"
+});
 
         return res.status(200).json({
             status: true,
